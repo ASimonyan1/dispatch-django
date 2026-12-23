@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Заявки{% endblock %} · Dispatch</title>
+  <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+<body>
+<header>
+  <div class="shell top">
+    <a class="brand" href="{% url 'queue' %}">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#70eed1"/>
+        <path d="M8 16h15m-7-7 7 7-7 7M8 9h4M8 23h4" fill="none" stroke="#142d39" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>Dispatch
+    </a>
+    {% if user.is_authenticated %}
+      <nav>
+        <a href="{% url 'queue' %}" {% if request.resolver_match.url_name != 'report' %}aria-current="page"{% endif %}>Заявки</a>
+        {% if dispatcher %}<a href="{% url 'report' %}" {% if request.resolver_match.url_name == 'report' %}aria-current="page"{% endif %}>Отчёт</a>{% endif %}
+      </nav>
+      <span class="user">{{ user.get_full_name|default:user.username }}<small>{% if dispatcher %}Диспетчер{% elif technician %}Мастер{% endif %}</small></span>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="exit">Выйти</button></form>
+    {% endif %}
+  </div>
+</header>
+<main class="shell">{% block content %}{% endblock %}</main>
+</body>
+</html>

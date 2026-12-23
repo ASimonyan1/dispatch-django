@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="242" viewBox="0 0 1000 242" role="img" aria-labelledby="name detail">
+  <title id="name">Dispatch. Одна заявка, два мастера</title>
+  <desc id="detail">Оба мастера открыли одну заявку. Первое назначение записано в журнал, вторая попытка получает HTTP 409.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="1" y1="0" y2="0.6">
+      <stop stop-color="#112437"/><stop offset="1" stop-color="#123942"/>
+    </linearGradient>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r=".9" fill="#638595" opacity=".34"/>
+    </pattern>
+    <style>
+      text {font-family: -apple-system, system-ui, 'Segoe UI', sans-serif}
+      .track {fill:none;stroke-width:3;stroke-linecap:round}
+      .pulse {stroke-dasharray:6 180;animation: dash 3.2s linear infinite}
+      @keyframes dash {to{stroke-dashoffset:-372}}
+      @media (prefers-reduced-motion: reduce){.pulse{animation:none;opacity:0}}
+    </style>
+  </defs>
+  <rect width="1000" height="242" rx="18" fill="url(#sky)"/>
+  <rect x="320" width="680" height="242" rx="18" fill="url(#grid)"/>
+  <g transform="translate(40 43)">
+    <rect width="43" height="43" rx="12" fill="#70eed1"/>
+    <path d="M11 21h21M21 12l10 9-10 10M11 12h4M11 31h4" fill="none" stroke="#142d39" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="58" y="35" font-size="37" font-weight="700" fill="#fff">Dispatch</text>
+    <text y="95" font-size="21" fill="#d9e7ea">Выездные заявки</text>
+    <text y="149" font-size="16" font-weight="600" fill="#87e3d2" letter-spacing="1.5">DJANGO  /  SQLITE</text>
+  </g>
+  <path class="track" d="M479 69H520 Q540 69 550 88 L558 104 Q567 121 589 121 H724 Q745 121 753 100 L762 79 Q767 69 790 69" stroke="#399282"/>
+  <path class="track pulse" d="M479 69H520 Q540 69 550 88 L558 104 Q567 121 589 121 H724 Q745 121 753 100 L762 79 Q767 69 790 69" stroke="#baffed"/>
+  <path class="track" d="M479 173H520 Q540 173 550 154 L558 138 Q567 121 589 121 M724 121 Q745 121 753 142 L762 163 Q767 173 790 173" stroke="#be825d"/>
+  <g text-anchor="middle" font-weight="600">
+    <g fill="#213e4d" stroke="#587583">
+      <rect x="342" y="41" width="137" height="56" rx="13"/>
+      <rect x="342" y="145" width="137" height="56" rx="13"/>
+    </g>
+    <g fill="#f3f6f9" font-size="19">
+      <text x="411" y="76">Мастер 1</text>
+      <text x="411" y="180">Мастер 2</text>
+    </g>
+    <rect x="581" y="80" width="146" height="82" rx="14" fill="#f1faf9"/>
+    <text x="654" y="114" font-size="18" fill="#153442">Заявка № 5</text>
+    <text x="654" y="140" font-size="15" fill="#007564">UPDATE</text>
+    <rect x="785" y="41" width="178" height="56" rx="13" fill="#72eed3"/>
+    <text x="874" y="76" font-size="18" fill="#103538">В работе</text>
+    <rect x="785" y="145" width="178" height="56" rx="13" fill="#fed2ab"/>
+    <text x="874" y="180" font-size="18" fill="#5b3126">409 Conflict</text>
+  </g>
+</svg>

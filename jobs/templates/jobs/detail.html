@@ -1,0 +1,29 @@
+{% extends "jobs/base.html" %}
+{% block title %}Заявка № {{ job.pk }}{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'queue' %}">← К заявкам</a>
+{% if conflict %}<p class="warning" role="alert">Статус уже изменился. Действие не выполнено. Ниже показаны текущие данные.</p>{% endif %}
+<div class="columns">
+  <article class="panel pad">
+    <div class="meta">Заявка № {{ job.pk }} <span class="tag {{ job.status }}">{{ job.get_status_display }}</span>
+    {% if job.priority == "urgent" %}<span class="tag urgent">Срочно</span>{% endif %}</div>
+    <h1>{{ job.title }}</h1>
+    <dl>
+      <dt>Адрес выезда</dt><dd>{{ job.address }}</dd>
+      <dt>Исполнитель</dt><dd>{% if job.assignee %}{{ job.assignee.get_full_name|default:job.assignee.username }}{% else %}Не назначен{% endif %}</dd>
+      <dt>Комментарий</dt><dd>{{ job.description|default:"Без комментария"|linebreaksbr }}</dd>
+    </dl>
+    {% if technician and job.status == "new" %}
+      <form method="post" action="{% url 'claim' job.pk %}">{% csrf_token %}<button>Взять в работу</button></form>
+    {% elif technician and job.status == "active" and job.assignee_id == user.pk %}
+      <form method="post" action="{% url 'complete' job.pk %}">{% csrf_token %}<button>Завершить работу</button></form>
+    {% endif %}
+  </article>
+  <aside class="panel pad">
+    <h2>История</h2>
+    <ol>{% for event in events %}
+      <li><strong>{{ event.get_action_display }}</strong><div>{{ event.actor.get_full_name|default:event.actor.username }}</div><small>{{ event.created_at|date:"j E Y, H:i" }}</small></li>
+    {% endfor %}</ol>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,190 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #14283b;
+  --muted: #607087;
+  --teal: #007564;
+  --mint: #dff7ef;
+  --border: #e2e8ef;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #f3f6f9;
+  font: 15px/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.shell { width: min(1110px, 92%); margin: auto }
+main.shell { padding: clamp(24px, 5vw, 56px) 0 }
+a { color: var(--teal); text-decoration: none; font-weight: 600 }
+a:hover { text-decoration: underline }
+:focus-visible { outline: 3px solid #2899de; outline-offset: 3px }
+header { background: var(--ink); color: white }
+.top, .brand, nav, .line, .search, .tools, .meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.top { min-height: 78px; gap: 24px }
+.brand { color: white; font-size: 22px; letter-spacing: -.8px; margin-right: 28px }
+.top nav a, .tabs a { padding: 9px 13px; border-radius: 9px; font-size: 14px }
+.top nav a { color: #c3ccda }
+.top nav a[aria-current] { background: #243e51; color: #79f1d4 }
+.user { text-align: right; margin-left: auto; font-size: 14px; font-weight: 600 }
+.user small { display: block; color: #b6c7d7; font-weight: 400 }
+button, .button {
+  background: var(--teal);
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font: 600 14px/1.45 system-ui, sans-serif;
+}
+button:hover, .button:hover { background: #00574a; color: white; text-decoration: none }
+.soft { color: #056451; background: var(--mint); padding: 10px 14px }
+.exit { color: white; border: 1px solid #496073; padding: 7px 12px; background: transparent }
+.heading, .tools { justify-content: space-between; flex-wrap: wrap }
+.heading { margin-bottom: 26px }
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: 11px;
+  color: var(--teal);
+  font-weight: 750;
+}
+h1, h2 { margin: 4px 0 0; letter-spacing: -.04em; line-height: 1.2 }
+h1 { font-size: clamp(27px, 4vw, 38px) }
+h2 { font-size: 23px }
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px #14345807;
+}
+.tools { padding: 22px 24px; gap: 16px }
+.tabs { gap: 3px; flex-wrap: wrap }
+.tabs a { color: var(--muted); white-space: nowrap }
+.tabs b {
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 12px;
+  padding: 1px 7px;
+  border-radius: 12px;
+  background: #edf1f6;
+}
+.tabs a[aria-current] { background: var(--mint); color: #06594c }
+.tabs a[aria-current] b { background: white }
+input, textarea, select {
+  font: inherit;
+  color: inherit;
+  padding: 10px 12px;
+  background: white;
+  border: 1px solid #ccd6e1;
+  border-radius: 9px;
+  width: 100%;
+  min-width: 0;
+  resize: vertical;
+}
+.search { max-width: 100% }
+.search input { font-size: 14px; width: 214px }
+.search button { padding: 11px 16px; background: var(--ink) }
+.search button:hover { background: #30506a }
+.record {
+  display: grid;
+  grid-template-columns: 2.4fr 1.7fr 1.15fr 150px;
+  align-items: center;
+  gap: 18px;
+  border-top: 1px solid var(--border);
+  padding: 20px 28px;
+  color: #42546a;
+}
+article.record:hover { background: #f8fffd }
+.record:last-child { border-radius: 0 0 18px 18px }
+.record.caption, thead th {
+  padding-block: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  background: #f7f9fc;
+}
+.subject { color: var(--ink); font-weight: 650; font-size: 16px }
+.subject:hover { color: var(--teal) }
+.meta, dt, small, .time, .empty, .clear { color: var(--muted) }
+.meta { flex-wrap: wrap; font-size: 13px; margin-bottom: 5px }
+.time { font-size: 14px; font-variant-numeric: tabular-nums }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  justify-self: start;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 11px;
+  white-space: nowrap;
+}
+.tag::before { content: ""; width: 6px; height: 6px; background: currentColor; border-radius: 50% }
+.new { background: #eef2fa; color: #445787 }
+.active { background: #fff1d2; color: #865314 }
+.done { color: #056451; background: var(--mint) }
+.urgent { padding: 1px 9px; color: #b23317; background: #ffede6 }
+.clear { margin: 0 24px 18px }
+.pages, .empty { padding: 28px; text-align: center; justify-content: center }
+.pad { padding: clamp(20px, 4vw, 36px) }
+.back { display: inline-block; margin-bottom: 20px }
+.columns { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start }
+.columns h1 { font-size: 30px; margin-block: 18px 28px }
+dt { font-size: 13px }
+dd { margin: 2px 0 18px; font-size: 16px }
+ol { padding: 0; list-style: none; margin: 24px 0 0 6px }
+ol li { position: relative; border-left: 2px solid var(--border); padding: 0 0 24px 22px }
+ol li:last-child { border-color: transparent; padding-bottom: 0 }
+ol li::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 4px var(--mint);
+}
+.form { max-width: 610px }
+.login { margin: 5vh auto; max-width: 430px }
+.form h1 { font-size: 30px; margin-bottom: 26px }
+.form label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px }
+.form button { width: 100%; margin-top: 6px }
+.warning, .errorlist { background: #ffede6; color: #932a19; padding: 12px 18px; border-radius: 12px; list-style: none }
+table { width: 100%; border-spacing: 0; text-align: left; overflow: hidden; border-radius: inherit }
+th, td { padding: 20px 28px }
+tbody th, td { border-top: 1px solid var(--border) }
+
+@media (max-width: 860px) {
+  .columns { grid-template-columns: 1fr }
+  .record { grid-template-columns: 1fr auto; gap: 6px 12px; padding: 18px }
+  .record > :first-child, .record > :nth-child(2) { grid-column: 1 / -1 }
+  .record > :last-child { justify-self: end }
+  .record.caption { display: none }
+  .tools { padding: 16px }
+  .search { width: 100% }
+  .search input { width: 100%; font-size: 16px }
+  .tabs a { padding: 8px }
+  .top { gap: 10px; padding-block: 12px; flex-wrap: wrap }
+  .brand { margin-right: 0 }
+  .top nav { order: 4; width: 100% }
+}
+@media (max-width: 540px) {
+  .user { font-size: 12px; max-width: 35% }
+  .brand { font-size: 18px; gap: 6px }
+  .brand svg { width: 26px }
+  .exit { font-size: 12px; padding: 7px }
+  .tabs a { font-size: 13px; padding: 8px 6px }
+  .tabs b { margin-left: 0; padding: 1px 5px }
+  .heading { margin-bottom: 18px }
+  .heading .button { padding: 11px; font-size: 13px }
+  .eyebrow { font-size: 10px }
+  th, td, thead th { padding: 12px 8px; font-size: 12px }
+  .record { font-size: 14px }
+  .time { font-size: 12px }
+}

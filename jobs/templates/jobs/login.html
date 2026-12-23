@@ -1,0 +1,14 @@
+{% extends "jobs/base.html" %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<section class="panel pad form login">
+  <small class="eyebrow">Выездная служба</small>
+  <h1>Вход в Dispatch</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button>Войти</button>
+  </form>
+</section>
+{% endblock %}

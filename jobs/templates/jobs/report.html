@@ -1,0 +1,14 @@
+{% extends "jobs/base.html" %}
+{% block title %}Отчёт{% endblock %}
+{% block content %}
+<div class="line heading"><div><small class="eyebrow">За всё время</small><h1>Нагрузка мастеров</h1></div>
+<a class="button soft" href="{% url 'queue' %}">В очереди · {{ waiting }} →</a></div>
+<section class="panel">
+  <table>
+    <thead><tr><th>Мастер</th><th>В работе</th><th>Выполнено</th></tr></thead>
+    <tbody>{% for person in staff %}
+      <tr><th scope="row">{{ person.get_full_name|default:person.username }}</th><td>{{ person.active }}</td><td>{{ person.done }}</td></tr>
+    {% empty %}<tr><td colspan="3">Мастеров пока нет</td></tr>{% endfor %}</tbody>
+  </table>
+</section>
+{% endblock %}

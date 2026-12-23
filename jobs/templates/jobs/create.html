@@ -1,0 +1,9 @@
+{% extends "jobs/base.html" %}
+{% block title %}Новая заявка{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'queue' %}">← К заявкам</a>
+<section class="panel pad form">
+  <h1>Новая заявка</h1>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button>Создать заявку</button></form>
+</section>
+{% endblock %}

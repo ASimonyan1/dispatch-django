@@ -1,0 +1,50 @@
+{% extends "jobs/base.html" %}
+{% block content %}
+<div class="line heading">
+  <div><small class="eyebrow">Выездная служба</small><h1>Заявки</h1></div>
+  {% if dispatcher %}<a class="button" href="{% url 'job_create' %}">＋ Новая заявка</a>{% endif %}
+</div>
+<section class="panel">
+  <div class="tools">
+    <nav class="tabs" aria-label="Статус">
+      <a {% if selected == 'new' %}aria-current="page"{% endif %} href="?state=new&amp;q={{ query|urlencode }}">Очередь <b>{{ counts.new }}</b></a>
+      {% if technician %}<a {% if selected == 'mine' %}aria-current="page"{% endif %} href="?state=mine&amp;q={{ query|urlencode }}">Мои <b>{{ counts.mine }}</b></a>{% endif %}
+      <a {% if selected == 'active' %}aria-current="page"{% endif %} href="?state=active&amp;q={{ query|urlencode }}">В работе <b>{{ counts.active }}</b></a>
+      <a {% if selected == 'done' %}aria-current="page"{% endif %} href="?state=done&amp;q={{ query|urlencode }}">Готово <b>{{ counts.done }}</b></a>
+    </nav>
+    <form class="search" role="search">
+      <input type="hidden" name="state" value="{{ selected }}">
+      <input type="search" name="q" value="{{ query }}" maxlength="100" placeholder="Тема или адрес" aria-label="Тема или адрес">
+      <button>Найти</button>
+    </form>
+  </div>
+  {% if query %}<p class="clear">Поиск по «{{ query }}» <a href="?state={{ selected }}">Сбросить</a></p>{% endif %}
+  <div class="record caption" aria-hidden="true"><span>Заявка</span><span>Адрес</span><span>Поступила</span><span>Исполнитель</span></div>
+  {% for job in page %}
+    <article class="record">
+      <div>
+        <div class="meta">№ {{ job.pk }} {% if job.priority == 'urgent' %}<span class="urgent tag">Срочно</span>{% endif %}</div>
+        <a class="subject" href="{% url 'job_detail' job.pk %}">{{ job.title }}</a>
+      </div>
+      <div>{{ job.address }}</div>
+      <div class="time">{{ job.created_at|date:"j M, H:i" }}</div>
+      {% if job.assignee %}
+        <div class="owner">{{ job.assignee.get_full_name|default:job.assignee.username }}</div>
+      {% elif technician %}
+        <form method="post" action="{% url 'claim' job.pk %}">{% csrf_token %}<button class="soft" aria-label="Взять заявку № {{ job.pk }}">Взять в работу</button></form>
+      {% else %}
+        <span class="tag new">В очереди</span>
+      {% endif %}
+    </article>
+  {% empty %}
+    <div class="empty"><h2>{% if query %}Ничего не найдено{% else %}Здесь пока нет заявок{% endif %}</h2><p>Попробуйте другой фильтр или обновите список.</p></div>
+  {% endfor %}
+  {% if page.has_other_pages %}
+    <nav class="pages" aria-label="Страницы">
+      {% if page.has_previous %}<a href="?state={{ selected }}&amp;q={{ query|urlencode }}&amp;page={{ page.previous_page_number }}">← Назад</a>{% endif %}
+      {{ page.number }} из {{ page.paginator.num_pages }}
+      {% if page.has_next %}<a href="?state={{ selected }}&amp;q={{ query|urlencode }}&amp;page={{ page.next_page_number }}">Далее →</a>{% endif %}
+    </nav>
+  {% endif %}
+</section>
+{% endblock %}
